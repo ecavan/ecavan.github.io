@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elijah Cavan</title>
+<meta name="description" content="Elijah Cavan, quantitative data scientist in Montréal. Sports pricing and automated trading systems, open-source physics software, and peer-reviewed papers.">
+<meta property="og:title" content="Elijah Cavan">
+<meta property="og:description" content="Quantitative data scientist in Montréal: sports trading systems, physics software and papers.">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="A one-page personal website for a quantitative data scientist and physics researcher. It shows selected software projects with screenshots, work history with company logos, peer-reviewed papers and education, with links to code, packages and a resume. A bold blue header shows simulated Monte Carlo paths fanning out over a starfield. Also known as a personal homepage or portfolio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0e22);--ink:light-dark(#121528,#e9ecff);--soft:light-dark(#4a5070,#a9b0d6);
+--line:light-dark(#e3e6f2,#232848);--field:#2236b8;--fieldInk:#ffffff;--acc:#ff6b4a;--tint:light-dark(#eef1ff,#141938);
+--link:light-dark(#2236b8,#9fb0ff);--card:light-dark(#ffffff,#10143a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--field);color:var(--fieldInk);border-bottom:1px solid rgba(255,255,255,.15)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:10px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;opacity:.85;font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+header{background:var(--field);color:var(--fieldInk)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+header h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+header p{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:18px 0 26px;opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);text-decoration:none;font-weight:500;font-size:15px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.home{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;opacity:.95}
+.home img{width:40px;height:40px;border-radius:10px;background:#fff}
+#hero{width:100%;height:clamp(260px,34vw,420px);display:block}
+#hero text{font:500 13px Inter,sans-serif;fill:#fff}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
+.lede{font-size:18px;max-width:62ch;color:var(--soft);margin:-6px 0 28px}
+.lede a{color:var(--link)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.media{aspect-ratio:16/10;background:#f4f6fb;overflow:hidden;border-bottom:1px solid var(--line)}
+.media img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.media svg{width:100%;height:100%;display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:22px}
+.card .tag{font-size:13px;color:var(--soft)}
+.card p{margin:0;flex:1}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:600;font-size:15px;margin-top:4px}
+.links a{color:var(--link);text-decoration-thickness:2px;text-underline-offset:3px;padding:6px 0}
+.also{margin-top:24px;color:var(--soft);max-width:80ch}
+.also a{color:var(--link);font-weight:600}
+.win{background:var(--acc);color:#1a0d08}
+.win .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.win svg{width:100%;height:auto;display:block;border-radius:14px}
+.win .kicker{font-weight:600;font-size:15px;margin-bottom:10px}
+.win h2{margin-bottom:14px}
+.win p{margin:0 0 16px;font-size:17px;max-width:52ch}
+.win .links a{color:#1a0d08}
+.jobs{display:grid}
+.job{display:grid;grid-template-columns:56px minmax(0,13em) minmax(0,1fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.job img{width:56px;height:56px;border-radius:12px;border:1px solid var(--line)}
+.job .mono{width:56px;height:56px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif;color:var(--soft)}
+.job h3{font-size:20px}
+.job .when{color:var(--soft);font-size:15px;margin-top:4px}
+.job p{margin:0}
+ol.papers{list-style:none;margin:0;padding:0;display:grid}
+ol.papers li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+ol.papers .yr{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--soft)}
+ol.papers i{color:var(--soft);font-style:normal}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.edu{margin:0;padding:0;list-style:none}
+.edu li{padding:10px 0;border-top:1px solid var(--line)}
+.edu span{display:block;color:var(--soft);font-size:15px}
+.edu a{color:var(--link)}
+footer{background:var(--field);color:var(--fieldInk)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
+.tint{background:var(--tint)}
+@media(max-width:760px){
+ header .wrap,.two,.win .wrap{grid-template-columns:minmax(0,1fr)}
+ .job{grid-template-columns:48px minmax(0,1fr)}
+ .job img,.job .mono{width:48px;height:48px}
+ .job p{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Elijah Cavan</b><a href="#projects">Projects</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="resume.pdf">Resume</a></div></nav>
+
+<header class="band"><div class="wrap">
+ <div>
+  <h1>Elijah Cavan</h1>
+  <p>Quantitative data scientist in Montréal. I build pricing models and automated trading systems for sports markets, and I write physics software and papers on the side.</p>
+  <div class="btns">
+   <a class="btn main" href="resume.pdf">Resume (PDF)</a>
+   <a class="btn" href="https://github.com/ecavan">GitHub</a>
+   <a class="btn" href="https://scholar.google.com/citations?user=8HPdIukAAAAJ">Google Scholar</a>
+   <a class="btn" href="https://www.linkedin.com/in/elijah-cavan-14b0bab1">LinkedIn</a>
+  </div>
+  <div class="home"><img src="img/logo-canadiens.png" alt="Montréal Canadiens logo"><img src="img/logo-bluejays.png" alt="Toronto Blue Jays logo"><span>Based in Montréal. Cheering for the Habs and the Jays.</span></div>
+ </div>
+ <svg id="hero" role="img" aria-label="Simulated Monte Carlo paths fanning out over a starfield, with the spread of outcomes drawn as a histogram"></svg>
+</div></header>
+
+<section class="band" id="projects"><div class="wrap">
+ <h2>Selected projects</h2>
+ <p class="lede">Open-source physics software, research code and the apps I build for fun. Each one has code, a package or a live app you can open.</p>
+ <div class="grid" id="cards"></div>
+ <p class="also">Also: <a href="https://github.com/leanprover-community/physlib/pulls?q=is%3Apr+author%3Aecavan">18 merged pull requests to Physlib</a>, formalizing FLRW cosmology, linear growth and dark energy in Lean 4, and <a href="https://github.com/search?q=org%3Amachina-sports+author%3Aecavan+is%3Apr+is%3Amerged&amp;type=pullrequests">19 merged pull requests</a> of LLM agent skills for sports data and odds at Machina Sports.</p>
+</div></section>
+
+<section class="win band" id="bdb"><div class="wrap">
+ <svg viewBox="0 0 600 340" role="img" aria-label="Drawing of a punt return on a football field: the returner's path curves around defenders toward the end zone">
+  <rect width="600" height="340" fill="#1f7a43"/>
+  <rect x="0" y="0" width="60" height="340" fill="#17643a"/><rect x="540" y="0" width="60" height="340" fill="#17643a"/>
+  <g stroke="#fff" stroke-opacity=".55" stroke-width="2">
+   <line x1="60" y1="0" x2="60" y2="340"/><line x1="120" y1="0" x2="120" y2="340"/><line x1="180" y1="0" x2="180" y2="340"/><line x1="240" y1="0" x2="240" y2="340"/><line x1="300" y1="0" x2="300" y2="340"/><line x1="360" y1="0" x2="360" y2="340"/><line x1="420" y1="0" x2="420" y2="340"/><line x1="480" y1="0" x2="480" y2="340"/><line x1="540" y1="0" x2="540" y2="340"/>
+  </g>
+  <g fill="#fff" fill-opacity=".7" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+   <text x="120" y="320">10</text><text x="180" y="320">20</text><text x="240" y="320">30</text><text x="300" y="320">40</text><text x="360" y="320">50</text><text x="420" y="320">40</text><text x="480" y="320">30</text>
+  </g>
+  <g fill="#ff6b4a" stroke="#1a0d08" stroke-width="2">
+   <circle cx="250" cy="70" r="11"/><circle cx="268" cy="150" r="11"/><circle cx="300" cy="230" r="11"/><circle cx="330" cy="110" r="11"/><circle cx="345" cy="270" r="11"/><circle cx="380" cy="180" r="11"/><circle cx="410" cy="60" r="11"/>
+  </g>
+  <path d="M95 190 C 160 190, 200 120, 230 110 S 300 190, 315 175 S 360 130, 400 130 S 470 230, 560 220" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <circle cx="95" cy="190" r="12" fill="#fff" stroke="#1a0d08" stroke-width="2"/>
+  <path d="M552 210 l14 10 l-14 10 z" fill="#fff"/>
+  <text x="70" y="225" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600">returner</text>
+  <text x="430" y="200" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600">best path</text>
+ </svg>
+ <div>
+  <div class="kicker">Winner, 2022</div>
+  <h2>NFL Big Data Bowl</h2>
+  <p>Our team of four from Simon Fraser University found the optimal path for a punt returner from player tracking data. The judges picked our entry over all eight finalists.</p>
+  <div class="links"><a href="https://burnabynow.com/local-news/sfu-burnaby-students-crowned-champs-of-nfl-big-data-bowl-with-analytical-innovations-5310467">Burnaby Now story</a><a href="https://amp.nfl.com/videos/2022-big-data-bowl-robyn-ritchie-brendan-kumagai-ryker-moreau-elijah-cavan">Our presentation on NFL.com</a></div>
+ </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+ <h2>Work</h2>
+ <div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band tint" id="papers"><div class="wrap">
+ <h2>Papers</h2>
+ <p class="lede">Eight peer-reviewed papers in astrophysics, mathematical physics and sports statistics, and one under review. <a href="https://scholar.google.com/citations?user=8HPdIukAAAAJ">Full list on Google Scholar</a>.</p>
+ <ol class="papers" id="paperlist"></ol>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>Education</h2>
+  <ul class="edu">
+   <li><b>M.Sc. Statistics</b>, Simon Fraser University<span>2021 – 2022 · thesis on NHL aging curves with functional PCA</span></li>
+   <li><b>M.Sc. Mathematics</b>, Wilfrid Laurier University<span>2018 – 2019 · thesis on n-body stability with a log potential</span></li>
+   <li><b>B.Sc. Mathematical Physics</b>, University of Waterloo<span>2013 – 2017 · astrophysics specialization</span></li>
+   <li><b>Perimeter Institute</b><span>Audited about a year of Perimeter Scholars International master's courses</span></li>
+  </ul>
+ </div>
+ <div>
+  <h2>Toolkit</h2>
+  <ul class="edu">
+   <li><b>Methods</b><span>Monte Carlo simulation, Bayesian inference and MCMC, Kalman filters, copulas, gradient boosting, Sobol sensitivity analysis</span></li>
+   <li><b>Markets</b><span>Pricing and line setting, automated trading, bettor sharpness, backtesting, prediction markets</span></li>
+   <li><b>Languages</b><span>Rust, Python, R, SQL, Stan, Lean 4; Polars, BigQuery, Docker, Kubernetes</span></li>
+   <li><b>Writing</b><span><a href="https://ecavan.medium.com">Essays on Medium</a> about the math behind pricing, poker and chess</span></li>
+  </ul>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <h2>Find me</h2>
+ <div class="btns">
+  <a class="btn main" href="resume.pdf">Resume (PDF)</a>
+  <a class="btn" href="https://github.com/ecavan">GitHub</a>
+  <a class="btn" href="https://scholar.google.com/citations?user=8HPdIukAAAAJ">Google Scholar</a>
+  <a class="btn" href="https://www.linkedin.com/in/elijah-cavan-14b0bab1">LinkedIn</a>
+  <a class="btn" href="https://ecavan.medium.com">Medium</a>
+ </div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ink='#2236b8',acc='#ff6b4a';
+const art={
+ loop:`<svg viewBox="0 0 320 200" role="img" aria-label="One-loop box Feynman diagram"><rect width="320" height="200" fill="#f4f6fb"/><g stroke="${ink}" stroke-width="3" fill="none"><line x1="40" y1="40" x2="110" y2="70"/><line x1="40" y1="160" x2="110" y2="130"/><line x1="280" y1="40" x2="210" y2="70"/><line x1="280" y1="160" x2="210" y2="130"/></g><g stroke="${acc}" stroke-width="3" fill="none"><path d="M110 70 q12.5 -8 25 0 t25 0 t25 0 t25 0"/><path d="M110 130 q12.5 8 25 0 t25 0 t25 0 t25 0"/><line x1="110" y1="70" x2="110" y2="130"/><line x1="210" y1="70" x2="210" y2="130"/></g><g fill="${ink}"><circle cx="110" cy="70" r="5"/><circle cx="210" cy="70" r="5"/><circle cx="110" cy="130" r="5"/><circle cx="210" cy="130" r="5"/></g><text x="160" y="106" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" fill="${ink}">D0</text><text x="160" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#4a5070">box → A0, B0, C0, D0</text></svg>`,
+ quantum:`<svg viewBox="0 0 320 200" role="img" aria-label="Quantum circuit with three qubits"><rect width="320" height="200" fill="#f4f6fb"/><g stroke="#4a5070" stroke-width="2"><line x1="40" y1="55" x2="290" y2="55"/><line x1="40" y1="100" x2="290" y2="100"/><line x1="40" y1="145" x2="290" y2="145"/></g><g font-family="Inter,sans-serif" font-size="13" fill="#4a5070"><text x="12" y="60">q0</text><text x="12" y="105">q1</text><text x="12" y="150">q2</text></g><g fill="${ink}"><rect x="62" y="40" width="30" height="30" rx="5"/><rect x="62" y="85" width="30" height="30" rx="5"/><rect x="200" y="130" width="30" height="30" rx="5"/></g><g fill="#fff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700" text-anchor="middle"><text x="77" y="60">H</text><text x="77" y="105">H</text><text x="215" y="150">Rz</text></g><g stroke="${acc}" stroke-width="3"><line x1="130" y1="55" x2="130" y2="100"/><line x1="165" y1="100" x2="165" y2="145"/></g><g fill="${acc}"><circle cx="130" cy="55" r="6"/><circle cx="165" cy="100" r="6"/></g><g fill="none" stroke="${acc}" stroke-width="3"><circle cx="130" cy="100" r="11"/><circle cx="165" cy="145" r="11"/></g><g fill="#fff" stroke="#4a5070" stroke-width="2"><rect x="252" y="40" width="30" height="30" rx="5"/><rect x="252" y="85" width="30" height="30" rx="5"/><rect x="252" y="130" width="30" height="30" rx="5"/></g><g stroke="#4a5070" stroke-width="2" fill="none"><path d="M258 63 a9 9 0 0 1 18 0"/><path d="M258 108 a9 9 0 0 1 18 0"/><path d="M258 153 a9 9 0 0 1 18 0"/></g></svg>`,
+ aging:`<svg viewBox="0 0 320 200" role="img" aria-label="Aging curves: player performance rising then falling with age"><rect width="320" height="200" fill="#f4f6fb"/><g stroke="#cfd5ea" stroke-width="1"><line x1="40" y1="30" x2="40" y2="165"/><line x1="40" y1="165" x2="295" y2="165"/></g><g fill="none" stroke-width="2.5"><path d="M45 150 C 100 60, 150 40, 190 70 S 260 140, 292 155" stroke="#b9c2ea"/><path d="M45 140 C 110 50, 160 45, 200 80 S 265 130, 292 150" stroke="#8e9be0"/><path d="M45 155 C 95 80, 135 45, 175 55 S 250 120, 292 145" stroke="${ink}" stroke-width="3.5"/></g><circle cx="150" cy="47" r="6" fill="${acc}"/><g font-family="Inter,sans-serif" font-size="13" fill="#4a5070"><text x="160" y="185" text-anchor="middle">age</text><text x="158" y="36">peak</text></g></svg>`
+};
+const projects=[
+ {t:"cosmology-sims",g:"Rust core, Python front end",img:"img/shot-cosmology.jpg",alt:"Density maps of simulated large-scale structure under four gravity models",d:"Cosmology on a laptop: particle-mesh N-body (2LPT, COLA), modified gravity and dark-energy models, and MCMC fits to DESI DR2, Pantheon+, Union3 and DES with model comparison against ΛCDM. Every feature has a known-answer test.",l:[["Code","https://github.com/ecavan/cosmology-sims"],["PyPI","https://pypi.org/project/cosmology-sims/"],["Zenodo DOI","https://doi.org/10.5281/zenodo.24347604"]]},
+ {t:"one-loop-reduce",g:"Rust, with the alphaLoop group",svg:"loop",d:"Reduces one-loop Feynman integrals to the master integrals A0 to D0, exact in the dimension. It ships in Symbolica as symbolica.community.hep.oneloop.",l:[["Code","https://github.com/ecavan/one-loop-reduce"],["In Symbolica","https://github.com/symbolica-dev/symbolica-community"]]},
+ {t:"FeynmanEngine",g:"Python package, REST API and browser app",img:"img/shot-feynman.jpg",alt:"FeynmanEngine drawing the one-loop self-energy, triangle and box diagrams for Bhabha scattering",d:"One interface over QGRAF, FORM, LoopTools, OpenLoops and LHAPDF for Feynman diagrams, amplitudes and LO/NLO cross sections. It led to the alphaLoop collaboration.",l:[["Code","https://github.com/ecavan/FeynmanAPI"],["PyPI","https://pypi.org/project/feynman-engine/"]]},
+ {t:"SportSim",g:"Season, playoff and awards futures",img:"img/shot-sportsim.jpg",alt:"SportSim map of every futures market, tiles sized by model odds",d:"Simulates seasons, playoffs and awards for the NHL, NBA, NFL and MLB, and sets the model's odds beside Kalshi and Polymarket futures prices.",l:[["Open the app","https://sport-sim-five.vercel.app"]]},
+ {t:"LiveGTO",g:"Poker trainer with a Rust solver",img:"img/shot-livegto.jpg",alt:"LiveGTO table with two bots playing a hand heads-up",d:"Trainer for live no-limit hold'em, calibrated on 8.9 million low-stakes hands: seven rated bots, puzzles graded by EV against each opponent type, and a 415-lesson course.",l:[["Open the app","https://pker-bot.vercel.app"],["Code","https://github.com/ecavan/LiveGTO"]]},
+ {t:"ChessBot",g:"Offline chess trainer",img:"img/shot-chessbot.jpg",alt:"ChessBot watch mode with two bots ready to play and a coach panel",d:"Thirteen engines up to Stockfish 17.1 running on device in WebAssembly, five human-like Maia bots, 58,133 rated puzzles and openings built from 2.7 million Lichess games.",l:[["Open the app","https://chess-bot-silk.vercel.app"],["Code","https://github.com/ecavan/ChessBot"]]},
+ {t:"NHL aging curves",g:"R, functional data analysis",svg:"aging",d:"Models how NHL players improve and decline with age using functional principal component analysis. My SFU thesis, published in the Journal of Quantitative Analysis in Sports.",l:[["Code","https://github.com/ecavan/FDA-NHL-Aging-Curves"]]},
+ {t:"Quantum computing bootcamp",g:"Creative Destruction Lab, Julia and Python",svg:"quantum",d:"Weekly team projects on real quantum hardware: 1st place for random numbers on a trapped-ion machine, 2nd for the travelling salesman problem on Rydberg atoms, plus VQE chemistry and quantum NLP.",l:[["Code","https://github.com/ecavan/CDL_Quantum_Computing_Projects"]]}
+];
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card"><div class="media">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">`:art[p.svg]}</div><div class="body"><h3>${esc(p.t)}</h3><div class="tag">${esc(p.g)}</div><p>${esc(p.d)}</p><div class="links">${p.l.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('')}</div></div></article>`).join('');
+
+const jobs=[
+ ["img/logo-swish.png","Swish Analytics","Data Scientist II · 2024 – now · remote","On the automated trading team I built and lead the auto-mover, which reprices simulated markets in real time as information arrives, and I build the bettor-sharpness algorithm and the alerting that flags sharp action to traders. Before that I helped move the NFL Monte Carlo engine from Python to Rust, about 10 times faster."],
+ ["img/logo-pinnacle.png","Pinnacle","Data Scientist I, R&D · 2023 – 2024 · Toronto","Built the pre-game NHL shots-on-goal model that went to production and set Pinnacle's lines, and trained as a trader on $5K-limit esports and international basketball markets."],
+ ["img/logo-pirates.png","Pittsburgh Pirates","Baseball Operations Intern · 2022","Built machine learning models used in player-acquisition decisions and ran the neural-network bat-path tracking pipeline."],
+ ["img/logo-stathletes.png","Stathletes","Data Science Intern, R&D · 2021 – 2022","Built an empirical Bayes NHL playoff simulator that priced series winners, series length, total goals and championship odds after every game."],
+ ["","CNG Analytics","Co-founder · 2021 – 2022","Co-founded a sports analytics startup that used quantum and classical optimization for daily fantasy sports lineups."]
+];
+document.getElementById('jobs').innerHTML=jobs.map(([l,a,b,c])=>`<div class="job">${l?`<img src="${esc(l)}" alt="${esc(a)} logo">`:`<div class="mono" aria-hidden="true">CNG</div>`}<div><h3>${esc(a)}</h3><div class="when">${esc(b)}</div></div><p>${esc(c)}</p></div>`).join('');
+
+const papers=[
+ ["2026","Would DESI's evolving dark energy look like a running vacuum?","Submitted to Nuclear Physics B"],
+ ["2025","NHL aging curves using functional principal component analysis","Journal of Quantitative Analysis in Sports, with J. Cao and T. B. Swartz"],
+ ["2021","Poynting–Robertson effects due to a logarithmic correction to the Newtonian potential","Astrophysics and Space Science"],
+ ["2020","Dynamics and stability of the two body problem with Yukawa correction","Astrophysics and Space Science"],
+ ["2020","A model for massless gravitons in radiation and matter-dominated universes","Journal of Astrophysics and Astronomy"],
+ ["2020","Modified Newtonian dynamics effects in a region dominated by dark matter and Λ","Astrophysics and Space Science"],
+ ["2020","Simulations of FRW models with variable equation of state","IJIRSET"],
+ ["2019","Black hole torsion effect and its relation to information","Ukrainian Journal of Physics"],
+ ["2018","Stability of regular polygon solutions in n-body problems with logarithm potential","Romanian Astronomical Journal, with C. Stoica"]
+];
+document.getElementById('paperlist').innerHTML=papers.map(([y,t,j])=>`<li><span class="yr">${esc(y)}</span><span>${esc(t)}<br><i>${esc(j)}</i></span></li>`).join('');
+
+const svg=document.getElementById('hero');
+const draw=()=>{
+ const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=()=>{let u=0;for(let i=0;i<6;i++)u+=r();return u-3};
+ let o=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs>`;
+ for(let i=0;i<110;i++)o+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r="${(r()*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.5+.15).toFixed(2)}"/>`;
+ const ox=w*.2,oy=h*.22;
+ o+=`<ellipse cx="${ox}" cy="${oy}" rx="${w*.13}" ry="${h*.07}" fill="none" stroke="#fff" stroke-opacity=".25"/><ellipse cx="${ox}" cy="${oy}" rx="${w*.07}" ry="${h*.035}" fill="none" stroke="#fff" stroke-opacity=".2"/><circle cx="${ox}" cy="${oy}" r="5" fill="#ffd8cf"/><circle cx="${ox+w*.13}" cy="${oy}" r="3.5" fill="#fff"/><circle cx="${ox-w*.05}" cy="${oy+h*.025}" r="2.5" fill="#fff"/>`;
+ const x0=w*.04,x1=w*.8,y0=h*.62,N=70,S=48,ends=[];let paths='',mid='';
+ for(let k=0;k<N;k++){let y=y0,d=`M${x0.toFixed(1)} ${y.toFixed(1)}`;for(let i=1;i<=S;i++){y+=g()*h*.016-h*.0012;d+=`L${(x0+(x1-x0)*i/S).toFixed(1)} ${y.toFixed(1)}`}ends.push(y);paths+=`<path d="${d}" fill="none" stroke="url(#fade)" stroke-width="1.2"/>`;if(k===11)mid=d}
+ o+=paths+`<path d="${mid}" fill="none" stroke="#ff6b4a" stroke-width="2.6"/>`;
+ const B=14,lo=Math.min(...ends),hi=Math.max(...ends),bw=(hi-lo)/B,c=Array(B).fill(0);
+ ends.forEach(e=>c[Math.min(B-1,Math.floor((e-lo)/bw))]++);
+ const m=Math.max(...c),hx=x1+w*.02,hw=w*.15;
+ c.forEach((n,i)=>o+=`<rect x="${hx}" y="${(lo+i*bw+1).toFixed(1)}" width="${(n/m*hw).toFixed(1)}" height="${Math.max(1,bw-2).toFixed(1)}" rx="2" fill="#fff" opacity=".85"/>`);
+ o+=`<circle cx="${x0}" cy="${y0}" r="5" fill="#ff6b4a"/>`;
+ o+=`<text x="${x0}" y="${y0+24}">${N} simulated paths</text><text x="${hx}" y="${Math.max(16,lo-10)}">spread of outcomes</text><text x="${ox+w*.06}" y="${oy-h*.08}">n-body orbit</text>`;
+ svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
