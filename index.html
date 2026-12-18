@@ -8,7 +8,7 @@
 <meta property="og:title" content="Elijah Cavan">
 <meta property="og:description" content="Quantitative data scientist in Montréal: sports trading systems, physics software and papers.">
 <meta property="og:type" content="website">
-<meta name="claude:search" content="A one-page personal website for a quantitative data scientist and physics researcher. It shows selected software projects with screenshots, work history with company logos, peer-reviewed papers and education, with links to code, packages and a resume. A bold blue header shows simulated Monte Carlo paths fanning out over a starfield. Also known as a personal homepage or portfolio page.">
+<meta name="claude:search" content="A one-page personal website for a quantitative data scientist and physics researcher. It shows selected software projects with screenshots, work history with company logos, peer-reviewed papers, education with school crests and a bookshelf of favorite novels, with links to code, packages and a resume. A bold blue header shows simulated Monte Carlo paths fanning out over a starfield. Also known as a personal homepage or portfolio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -78,10 +78,23 @@ ol.papers li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;pad
 ol.papers .yr{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--soft)}
 ol.papers i{color:var(--soft);font-style:normal}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-.edu{margin:0;padding:0;list-style:none}
-.edu li{padding:10px 0;border-top:1px solid var(--line)}
-.edu span{display:block;color:var(--soft);font-size:15px}
-.edu a{color:var(--link)}
+.edu{display:grid}
+.ed{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.ed img{width:56px;height:56px;border-radius:12px;border:1px solid var(--line)}
+.ed .mono{width:56px;height:56px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif}
+.ed span{display:block;color:var(--soft);font-size:15px}
+.kit{margin:0;padding:0;list-style:none}
+.kit li{padding:12px 0;border-top:1px solid var(--line)}
+.kit span{display:block;color:var(--soft);font-size:15px}
+.kit a{color:var(--link)}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.shelfband{background:light-dark(#f6efe4,#17130f)}
+.shelf{display:flex;align-items:flex-end;gap:5px;padding:0 4px;min-height:270px}
+.book{flex:none;width:var(--w);height:var(--h);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0 10px;writing-mode:vertical-rl;transform-origin:bottom}
+.book b{font:700 15px/1.1 "Space Grotesk",sans-serif;letter-spacing:.01em;max-height:78%;overflow:hidden}
+.book i{font:500 12px Inter,sans-serif;font-style:normal;opacity:.85}
+.book.fav{box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 0 -14px 0 #ff6b4a,inset 0 -18px 0 rgba(0,0,0,.25)}
+.plank{height:14px;border-radius:3px;background:light-dark(#8a5a35,#5b3b22);box-shadow:0 6px 0 light-dark(#6d4527,#3d2716)}
 footer{background:var(--field);color:var(--fieldInk)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
@@ -95,7 +108,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Elijah Cavan</b><a href="#projects">Projects</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="resume.pdf">Resume</a></div></nav>
+<nav><div class="wrap"><b>Elijah Cavan</b><a href="#projects">Projects</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="#books">Books</a><a href="resume.pdf">Resume</a></div></nav>
 
 <header class="band"><div class="wrap">
  <div>
@@ -160,22 +173,25 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 <section class="band"><div class="wrap two">
  <div>
   <h2>Education</h2>
-  <ul class="edu">
-   <li><b>M.Sc. Statistics</b>, Simon Fraser University<span>2021 – 2022 · thesis on NHL aging curves with functional PCA</span></li>
-   <li><b>M.Sc. Mathematics</b>, Wilfrid Laurier University<span>2018 – 2019 · thesis on n-body stability with a log potential</span></li>
-   <li><b>B.Sc. Mathematical Physics</b>, University of Waterloo<span>2013 – 2017 · astrophysics specialization</span></li>
-   <li><b>Perimeter Institute</b><span>Audited about a year of Perimeter Scholars International master's courses</span></li>
-  </ul>
+  <div class="edu" id="edu"></div>
  </div>
  <div>
   <h2>Toolkit</h2>
-  <ul class="edu">
+  <ul class="kit">
    <li><b>Methods</b><span>Monte Carlo simulation, Bayesian inference and MCMC, Kalman filters, copulas, gradient boosting, Sobol sensitivity analysis</span></li>
    <li><b>Markets</b><span>Pricing and line setting, automated trading, bettor sharpness, backtesting, prediction markets</span></li>
    <li><b>Languages</b><span>Rust, Python, R, SQL, Stan, Lean 4; Polars, BigQuery, Docker, Kubernetes</span></li>
    <li><b>Writing</b><span><a href="https://ecavan.medium.com">Essays on Medium</a> about the math behind pricing, poker and chess</span></li>
   </ul>
  </div>
+</div></section>
+
+<section class="band shelfband" id="books"><div class="wrap">
+ <h2>On my shelf</h2>
+ <p class="lede">Some of the novels I keep coming back to. The two marked in coral are all-time favorites.</p>
+ <div class="shelf scroll" id="shelf" role="list"></div>
+ <div class="plank" aria-hidden="true"></div>
+ <p class="also">Writers I return to also include David Foster Wallace. Away from the desk: chess, poker, pickup basketball and soccer.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
@@ -231,6 +247,34 @@ const papers=[
  ["2018","Stability of regular polygon solutions in n-body problems with logarithm potential","Romanian Astronomical Journal, with C. Stoica"]
 ];
 document.getElementById('paperlist').innerHTML=papers.map(([y,t,j])=>`<li><span class="yr">${esc(y)}</span><span>${esc(t)}<br><i>${esc(j)}</i></span></li>`).join('');
+
+const edu=[
+ ["img/logo-sfu.png","M.Sc. Statistics, Simon Fraser University","2021 – 2022 · thesis on NHL aging curves with functional PCA"],
+ ["img/logo-laurier.png","M.Sc. Mathematics, Wilfrid Laurier University","2018 – 2019 · thesis on n-body stability with a log potential"],
+ ["img/logo-waterloo.png","B.Sc. Mathematical Physics, University of Waterloo","2013 – 2017 · astrophysics specialization"],
+ ["","Perimeter Institute for Theoretical Physics","Audited about a year of Perimeter Scholars International master's courses"]
+];
+document.getElementById('edu').innerHTML=edu.map(([l,a,b])=>`<div class="ed">${l?`<img src="${esc(l)}" alt="">`:`<div class="mono" aria-hidden="true">PI</div>`}<div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
+
+const books=[
+ ["Leaving Las Vegas","John O'Brien","#1d2a44","#f4e2b8",1],
+ ["Portnoy's Complaint","Philip Roth","#e9d8b4","#2b1d12",1],
+ ["Blood Meridian","Cormac McCarthy","#7a2418","#f3dcc0"],
+ ["For Whom the Bell Tolls","Ernest Hemingway","#2f4a3a","#efe6cf"],
+ ["Correction","Thomas Bernhard","#d8d3c8","#1b1b1b"],
+ ["The Fall","Albert Camus","#c9a227","#1b1b1b"],
+ ["Notes from Underground","Fyodor Dostoevsky","#3a2f2a","#e7d9bf"],
+ ["Naked Lunch","William S. Burroughs","#5c7a3a","#f1ead6"],
+ ["The Silmarillion","J. R. R. Tolkien","#26314f","#d8b766"],
+ ["Light in August","William Faulkner","#b5652b","#fff2df"],
+ ["Fear and Loathing in Las Vegas","Hunter S. Thompson","#c0392b","#fff1df"],
+ ["Mother Night","Kurt Vonnegut","#101010","#e6e1d6"],
+ ["The Picture of Dorian Gray","Oscar Wilde","#4b2a52","#ead9a8"],
+ ["Tropic of Cancer","Henry Miller","#2a6f74","#f2ead8"],
+ ["Lolita","Vladimir Nabokov","#e7b8b4","#3a1418"],
+ ["Journey to the End of the Night","Louis-Ferdinand Céline","#38383d","#e9c46a"]
+];
+document.getElementById('shelf').innerHTML=books.map(([t,a,c,tc,f],i)=>{const w=44+(t.length%4)*6,h=200+((i*37)%5)*14;return `<div class="book${f?' fav':''}" role="listitem" style="--w:${w}px;--h:${h}px;--c:${c};--t:${tc}"><b>${esc(t)}</b><i>${esc(a)}</i></div>`}).join('');
 
 const svg=document.getElementById('hero');
 const draw=()=>{
