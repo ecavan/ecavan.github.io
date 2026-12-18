@@ -19,6 +19,7 @@
 --link:light-dark(#2236b8,#9fb0ff);--card:light-dark(#ffffff,#10143a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -59,6 +60,23 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
 .links a{color:var(--link);text-decoration-thickness:2px;text-underline-offset:3px;padding:6px 0}
 .also{margin-top:24px;color:var(--soft);max-width:80ch}
 .also a{color:var(--link);font-weight:600}
+.featbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
+.kick{font-weight:600;font-size:15px;color:var(--soft);display:flex;align-items:center;gap:10px}
+.kick i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.ctrl{display:flex;align-items:center;gap:8px}
+.ctrl button,.allbtn{font:500 15px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ctrl button:hover,.allbtn:hover{border-color:var(--link)}
+.ctrl button:focus-visible,.allbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctrl .count{display:flex;gap:6px;align-items:center;padding:0 6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#featcards{display:grid;gap:20px;transition:opacity .28s ease}
+#featcards.fade{opacity:0}
+.allbtn{margin-top:20px}
+.card .media{position:relative}
+.card .media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--acc)}
+@media(prefers-reduced-motion:reduce){#featcards{transition:none}}
 .win{background:var(--acc);color:#1a0d08}
 .win .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
 .win svg{width:100%;height:auto;display:block;border-radius:14px}
@@ -68,8 +86,9 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
 .win .links a{color:#1a0d08}
 .jobs{display:grid}
 .job{display:grid;grid-template-columns:56px minmax(0,13em) minmax(0,1fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.job .logos{display:grid;gap:8px}
 .job img{width:56px;height:56px;border-radius:12px;border:1px solid var(--line)}
-.job .mono{width:56px;height:56px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif;color:var(--soft)}
+.job .mono,.ed .mono{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--field),#0d1650);color:#fff;display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;border-bottom:4px solid var(--acc)}
 .job h3{font-size:20px}
 .job .when{color:var(--soft);font-size:15px;margin-top:4px}
 .job p{margin:0}
@@ -81,7 +100,6 @@ ol.papers i{color:var(--soft);font-style:normal}
 .edu{display:grid}
 .ed{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
 .ed img{width:56px;height:56px;border-radius:12px;border:1px solid var(--line)}
-.ed .mono{width:56px;height:56px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif}
 .ed span{display:block;color:var(--soft);font-size:15px}
 .kit{margin:0;padding:0;list-style:none}
 .kit li{padding:12px 0;border-top:1px solid var(--line)}
@@ -93,7 +111,7 @@ ol.papers i{color:var(--soft);font-style:normal}
 .book{flex:none;width:var(--w);height:var(--h);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0 10px;writing-mode:vertical-rl;transform-origin:bottom}
 .book b{font:700 15px/1.1 "Space Grotesk",sans-serif;letter-spacing:.01em;max-height:78%;overflow:hidden}
 .book i{font:500 12px Inter,sans-serif;font-style:normal;opacity:.85}
-.book.fav{box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 0 -14px 0 #ff6b4a,inset 0 -18px 0 rgba(0,0,0,.25)}
+.book.fav{box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 0 -14px 0 var(--acc),inset 0 -18px 0 rgba(0,0,0,.25)}
 .plank{height:14px;border-radius:3px;background:light-dark(#8a5a35,#5b3b22);box-shadow:0 6px 0 light-dark(#6d4527,#3d2716)}
 .simband{background:#0d1650;color:#fff;padding-block:clamp(24px,3vw,44px)}
 .sims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
@@ -113,6 +131,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
  .job p{grid-column:1/-1}
 }
 </style>
+<script>(()=>{const P=['#ff6b4a','#ffb020','#34d399','#38bdf8','#ff6fa8','#a3e635','#c4a7ff'];const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);window.DAY=d;window.ACC=P[d%P.length];document.documentElement.style.setProperty('--acc',window.ACC)})()</script>
 </head>
 <body>
 <nav><div class="wrap"><b>Elijah Cavan</b><a href="#projects">Projects</a><a href="#work">Work</a><a href="#papers">Papers</a></div></nav>
@@ -134,7 +153,6 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 
 <section class="simband band" aria-label="Pictures of the kind of simulations I build"><div class="wrap">
  <div class="sims">
-  <figure><svg id="sim1" role="img" aria-label="Six bodies on a rotating regular hexagon around a central mass, with their orbit trails"></svg><figcaption><b>Polygon orbits.</b> Bodies on a rotating regular polygon, the n-body solutions my 2018 paper tests for stability.</figcaption></figure>
   <figure><svg id="sim2" role="img" aria-label="Histogram of win totals across many simulated seasons, with the average marked"></svg><figcaption><b>Simulated seasons.</b> The spread of one team's win total across thousands of Monte Carlo seasons.</figcaption></figure>
   <figure><svg id="sim3" role="img" aria-label="Particles gathered into filaments and clusters, a cosmic web"></svg><figcaption><b>Cosmic web.</b> Matter collapsing into filaments and clusters, as in a particle-mesh run of cosmology-sims.</figcaption></figure>
  </div>
@@ -144,7 +162,12 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 <section class="band" id="projects"><div class="wrap">
  <h2>Selected projects</h2>
  <p class="lede">Open-source physics software, research code and the apps I build for fun. Each one has code, a package or a live app you can open.</p>
- <div class="grid" id="cards"></div>
+ <div id="feat" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+  <div class="featbar"><span class="kick"><i></i>Featured today</span><div class="ctrl"><button type="button" id="fprev" aria-label="Previous projects">‹</button><span class="count" id="fcount"></span><button type="button" id="fnext" aria-label="Next projects">›</button><button type="button" id="fpause" aria-pressed="false">Pause</button></div></div>
+  <div id="featcards"></div>
+ </div>
+ <div class="grid" id="cards" hidden></div>
+ <button type="button" class="allbtn" id="showall" aria-controls="cards" aria-expanded="false">See all projects</button>
  <p class="also">Also: <a href="https://github.com/leanprover-community/physlib/pulls?q=is%3Apr+author%3Aecavan">18 merged pull requests to Physlib</a>, formalizing FLRW cosmology, linear growth and dark energy in Lean 4, and <a href="https://github.com/search?q=org%3Amachina-sports+author%3Aecavan+is%3Apr+is%3Amerged&amp;type=pullrequests">19 merged pull requests</a> of LLM agent skills for sports data and odds at Machina Sports.</p>
 </div></section>
 
@@ -158,7 +181,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
   <g fill="#fff" fill-opacity=".7" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700" text-anchor="middle">
    <text x="120" y="320">10</text><text x="180" y="320">20</text><text x="240" y="320">30</text><text x="300" y="320">40</text><text x="360" y="320">50</text><text x="420" y="320">40</text><text x="480" y="320">30</text>
   </g>
-  <g fill="#ff6b4a" stroke="#1a0d08" stroke-width="2">
+  <g fill="${ACC}" stroke="#1a0d08" stroke-width="2">
    <circle cx="250" cy="70" r="11"/><circle cx="268" cy="150" r="11"/><circle cx="300" cy="230" r="11"/><circle cx="330" cy="110" r="11"/><circle cx="345" cy="270" r="11"/><circle cx="380" cy="180" r="11"/><circle cx="410" cy="60" r="11"/>
   </g>
   <path d="M95 190 C 160 190, 200 120, 230 110 S 300 190, 315 175 S 360 130, 400 130 S 470 230, 560 220" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
@@ -204,7 +227,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 
 <section class="band shelfband" id="books"><div class="wrap">
  <h2>On my shelf</h2>
- <p class="lede">Some of the novels I keep coming back to. The two marked in coral are all-time favorites.</p>
+ <p class="lede">Some of the novels I keep coming back to. The two with a colored band at the foot are all-time favorites.</p>
  <div class="shelf scroll" id="shelf" role="list"></div>
  <div class="plank" aria-hidden="true"></div>
  <p class="also">Writers I return to also include David Foster Wallace. Away from the desk: chess, poker, pickup basketball and soccer.</p>
@@ -224,7 +247,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ink='#2236b8',acc='#ff6b4a';
+const ink='#2236b8',acc=ACC;
 const art={
  loop:`<svg viewBox="0 0 320 200" role="img" aria-label="One-loop box Feynman diagram"><rect width="320" height="200" fill="#f4f6fb"/><g stroke="${ink}" stroke-width="3" fill="none"><line x1="40" y1="40" x2="110" y2="70"/><line x1="40" y1="160" x2="110" y2="130"/><line x1="280" y1="40" x2="210" y2="70"/><line x1="280" y1="160" x2="210" y2="130"/></g><g stroke="${acc}" stroke-width="3" fill="none"><path d="M110 70 q12.5 -8 25 0 t25 0 t25 0 t25 0"/><path d="M110 130 q12.5 8 25 0 t25 0 t25 0 t25 0"/><line x1="110" y1="70" x2="110" y2="130"/><line x1="210" y1="70" x2="210" y2="130"/></g><g fill="${ink}"><circle cx="110" cy="70" r="5"/><circle cx="210" cy="70" r="5"/><circle cx="110" cy="130" r="5"/><circle cx="210" cy="130" r="5"/></g><text x="160" y="106" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" fill="${ink}">D0</text><text x="160" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#4a5070">box → A0, B0, C0, D0</text></svg>`,
  quantum:`<svg viewBox="0 0 320 200" role="img" aria-label="Quantum circuit with three qubits"><rect width="320" height="200" fill="#f4f6fb"/><g stroke="#4a5070" stroke-width="2"><line x1="40" y1="55" x2="290" y2="55"/><line x1="40" y1="100" x2="290" y2="100"/><line x1="40" y1="145" x2="290" y2="145"/></g><g font-family="Inter,sans-serif" font-size="13" fill="#4a5070"><text x="12" y="60">q0</text><text x="12" y="105">q1</text><text x="12" y="150">q2</text></g><g fill="${ink}"><rect x="62" y="40" width="30" height="30" rx="5"/><rect x="62" y="85" width="30" height="30" rx="5"/><rect x="200" y="130" width="30" height="30" rx="5"/></g><g fill="#fff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700" text-anchor="middle"><text x="77" y="60">H</text><text x="77" y="105">H</text><text x="215" y="150">Rz</text></g><g stroke="${acc}" stroke-width="3"><line x1="130" y1="55" x2="130" y2="100"/><line x1="165" y1="100" x2="165" y2="145"/></g><g fill="${acc}"><circle cx="130" cy="55" r="6"/><circle cx="165" cy="100" r="6"/></g><g fill="none" stroke="${acc}" stroke-width="3"><circle cx="130" cy="100" r="11"/><circle cx="165" cy="145" r="11"/></g><g fill="#fff" stroke="#4a5070" stroke-width="2"><rect x="252" y="40" width="30" height="30" rx="5"/><rect x="252" y="85" width="30" height="30" rx="5"/><rect x="252" y="130" width="30" height="30" rx="5"/></g><g stroke="#4a5070" stroke-width="2" fill="none"><path d="M258 63 a9 9 0 0 1 18 0"/><path d="M258 108 a9 9 0 0 1 18 0"/><path d="M258 153 a9 9 0 0 1 18 0"/></g></svg>`,
@@ -240,7 +263,29 @@ const projects=[
  {t:"ChessBot",g:"Offline chess trainer",img:"img/shot-chessbot.jpg",alt:"ChessBot watch mode with two bots ready to play and a coach panel",d:"Thirteen engines up to Stockfish 17.1 running on device in WebAssembly, five human-like Maia bots, 58,133 rated puzzles and openings built from 2.7 million Lichess games.",l:[["Open the app","https://chess-bot-silk.vercel.app"],["Code","https://github.com/ecavan/ChessBot"]]},
  {t:"NHL aging curves",g:"R, functional data analysis",svg:"aging",d:"Models how NHL players improve and decline with age using functional principal component analysis. My SFU thesis, published in the Journal of Quantitative Analysis in Sports.",l:[["Code","https://github.com/ecavan/FDA-NHL-Aging-Curves"]]}
 ];
-document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card"><div class="media">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">`:art[p.svg]}</div><div class="body"><h3>${esc(p.t)}</h3><div class="tag">${esc(p.g)}</div><p>${esc(p.d)}</p><div class="links">${p.l.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('')}</div></div></article>`).join('');
+const cardHTML=p=>`<article class="card"><div class="media">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">`:art[p.svg]}</div><div class="body"><h3>${esc(p.t)}</h3><div class="tag">${esc(p.g)}</div><p>${esc(p.d)}</p><div class="links">${p.l.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('')}</div></div></article>`;
+document.getElementById('cards').innerHTML=projects.map(cardHTML).join('');
+
+{const fc=document.getElementById('featcards'),feat=document.getElementById('feat'),all=document.getElementById('cards'),btn=document.getElementById('showall'),pb=document.getElementById('fpause'),cnt=document.getElementById('fcount');
+ const N=projects.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let i=(window.DAY*3)%N,k=3,timer=null,paused=still,hover=false,maxH=0;
+ btn.textContent=`See all ${N} projects`;
+ const per=()=>{const w=feat.clientWidth||1000;return w>=1000?3:w>=640?2:1};
+ const render=()=>{k=per();fc.style.gridTemplateColumns=`repeat(${k},minmax(0,1fr))`;
+  const pick=[];for(let j=0;j<k;j++)pick.push(projects[(i+j)%N]);fc.innerHTML=pick.map(cardHTML).join('');
+  const on=new Set(pick.map(q=>projects.indexOf(q)));cnt.innerHTML=projects.map((q,j)=>`<span class="dot${on.has(j)?' on':''}"></span>`).join('')+`<span class="sr">Showing ${pick.map(q=>esc(q.t)).join(', ')}</span>`;
+  maxH=Math.max(maxH,fc.offsetHeight);fc.style.minHeight=maxH+'px'};
+ const go=d=>{i=((i+d*k)%N+N)%N;if(still){render();return}fc.classList.add('fade');setTimeout(()=>{render();fc.classList.remove('fade')},280)};
+ const tick=()=>{if(!paused&&!hover&&!document.hidden&&!feat.hidden)go(1)};
+ const start=()=>{clearInterval(timer);timer=setInterval(tick,9000)};
+ pb.textContent=paused?'Play':'Pause';pb.setAttribute('aria-pressed',String(paused));
+ pb.onclick=()=>{paused=!paused;pb.textContent=paused?'Play':'Pause';pb.setAttribute('aria-pressed',String(paused));start()};
+ document.getElementById('fprev').onclick=()=>{go(-1);start()};document.getElementById('fnext').onclick=()=>{go(1);start()};
+ feat.addEventListener('mouseenter',()=>hover=true);feat.addEventListener('mouseleave',()=>hover=false);
+ feat.addEventListener('focusin',()=>hover=true);feat.addEventListener('focusout',e=>{if(!feat.contains(e.relatedTarget))hover=false});
+ btn.onclick=()=>{const open=all.hidden;all.hidden=!open;feat.hidden=open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Show featured only':`See all ${N} projects`};
+ let lastK=0;new ResizeObserver(()=>{const n=per();if(n!==lastK){lastK=n;maxH=0;fc.style.minHeight='';render()}}).observe(feat);
+ render();start()}
 
 const jobs=[
  ["img/logo-swish.png","Swish Analytics","Data Scientist II · 2024 – now · remote","On the automated trading team I built and lead the auto-mover, which reprices simulated markets in real time as information arrives, and I build the bettor-sharpness algorithm and the alerting that flags sharp action to traders. Before that I helped move the NFL Monte Carlo engine from Python to Rust, about 10 times faster."],
@@ -249,10 +294,10 @@ const jobs=[
  ["img/logo-stathletes.png","Stathletes","Data Science Intern, R&D · 2021 – 2022","Built an empirical Bayes NHL playoff simulator that priced series winners, series length, total goals and championship odds after every game."],
  ["","CNG Analytics","Co-founder · 2021 – 2022","Co-founded a sports analytics startup that used quantum and classical optimization for daily fantasy sports lineups."],
  ["","Backr","Data Scientist · 2020 – 2021","Built a Keras churn model and a streaming algorithm that replaced most of the batch processing."],
- ["","Loblaw Companies","Data Analyst, Data Integrity · 2020 – 2021","Automated reporting pipelines in Python and SQL for a data operations team."],
- ["","Teaching","The Princeton Review and Blyth Academy · 2019 – 2021","Taught high school math, chemistry and science, and physics test prep. Earlier, a graduate teaching assistant in math at Wilfrid Laurier."]
+ ["img/logo-loblaw.png","Loblaw Companies","Data Analyst, Data Integrity · 2020 – 2021","Automated reporting pipelines in Python and SQL for a data operations team."],
+ ["img/logo-princeton.png|img/logo-blyth.png","Teaching","The Princeton Review and Blyth Academy · 2019 – 2021","Taught high school math, chemistry and science, and physics test prep. Earlier, a graduate teaching assistant in math at Wilfrid Laurier."]
 ];
-document.getElementById('jobs').innerHTML=jobs.map(([l,a,b,c])=>`<div class="job">${l?`<img src="${esc(l)}" alt="${esc(a)} logo">`:`<div class="mono" aria-hidden="true">${esc(({"CNG Analytics":"CNG","Backr":"B","Loblaw Companies":"L","Teaching":"T"})[a]||a[0])}</div>`}<div><h3>${esc(a)}</h3><div class="when">${esc(b)}</div></div><p>${esc(c)}</p></div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(([l,a,b,c])=>`<div class="job">${l?`<div class="logos">${l.split('|').map(u=>`<img src="${esc(u)}" alt="${esc(({"img/logo-princeton.png":"The Princeton Review","img/logo-blyth.png":"Blyth Academy"})[u]||a)} logo" loading="lazy">`).join('')}</div>`:`<div class="mono" aria-hidden="true">${esc(({"CNG Analytics":"CNG","Backr":"B"})[a]||a[0])}</div>`}<div><h3>${esc(a)}</h3><div class="when">${esc(b)}</div></div><p>${esc(c)}</p></div>`).join('');
 
 const papers=[
  ["2026","Would DESI's evolving dark energy look like a running vacuum?","Submitted to Nuclear Physics B"],
@@ -272,7 +317,7 @@ const edu=[
  ["img/logo-laurier.png","M.Sc. Mathematics, Wilfrid Laurier University","2018 – 2019 · thesis on n-body stability with a log potential"],
  ["img/logo-waterloo.png","B.Sc. Mathematical Physics, University of Waterloo","2013 – 2017 · astrophysics specialization"],
  ["","Perimeter Institute for Theoretical Physics","Audited about a year of Perimeter Scholars International master's courses"],
- ["","Creative Destruction Lab, Quantum Computing Bootcamp","2021 · 1st and 2nd place on trapped-ion and Rydberg-atom hardware"]
+ ["img/logo-cdl.png","Creative Destruction Lab, Quantum Computing Bootcamp","2021 · 1st and 2nd place on trapped-ion and Rydberg-atom hardware"]
 ];
 document.getElementById('edu').innerHTML=edu.map(([l,a,b])=>`<div class="ed">${l?`<img src="${esc(l)}" alt="">`:`<div class="mono" aria-hidden="true">${a.startsWith('Perimeter')?'PI':'CDL'}</div>`}<div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
 
@@ -297,28 +342,20 @@ const books=[
 document.getElementById('shelf').innerHTML=books.map(([t,a,c,tc,f],i)=>{const w=44+(t.length%4)*6,h=200+((i*37)%5)*14;return `<div class="book${f?' fav':''}" role="listitem" style="--w:${w}px;--h:${h}px;--c:${c};--t:${tc}"><b>${esc(t)}</b><i>${esc(a)}</i></div>`}).join('');
 
 const sims=()=>{
- const g1=document.getElementById('sim1'),g2=document.getElementById('sim2'),g3=document.getElementById('sim3');
+ const g2=document.getElementById('sim2'),g3=document.getElementById('sim3');
  let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
- {const w=g1.clientWidth,h=g1.clientHeight;if(w){const cx=w/2,cy=h/2,R=Math.min(w,h)*.34;let o='';
-  for(let i=0;i<70;i++)o+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r="${(r()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.4+.1).toFixed(2)}"/>`;
-  o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-dasharray="3 6"/>`;
-  const n=6;for(let k=0;k<n;k++){const a=k*2*Math.PI/n-0.5;const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
-   const a0=a-0.9;o+=`<path d="M${(cx+R*Math.cos(a0)).toFixed(1)} ${(cy+R*Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
-   o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#fff"/>`;
-   const b=(k+1)*2*Math.PI/n-0.5;o+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(cx+R*Math.cos(b)).toFixed(1)}" y2="${(cy+R*Math.sin(b)).toFixed(1)}" stroke="#fff" stroke-opacity=".25"/>`}
-  o+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#ffd8cf"/><circle cx="${cx}" cy="${cy}" r="22" fill="#ffd8cf" opacity=".18"/>`;g1.innerHTML=o}}
  {const w=g2.clientWidth,h=g2.clientHeight;if(w){const N=17,mu=8.6,sd=2.4,pad=22,bw=(w-2*pad)/N;let o='',mx=0;const p=[];for(let i=0;i<N;i++){const v=Math.exp(-((i-mu)**2)/(2*sd*sd));p.push(v);mx=Math.max(mx,v)}
-  p.forEach((v,i)=>{const bh=v/mx*(h-70);o+=`<rect x="${(pad+i*bw+2).toFixed(1)}" y="${(h-34-bh).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${i>=11?'#ff6b4a':'#fff'}" opacity="${i>=11?.95:.85}"/>`});
+  p.forEach((v,i)=>{const bh=v/mx*(h-70);o+=`<rect x="${(pad+i*bw+2).toFixed(1)}" y="${(h-34-bh).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${i>=11?ACC:'#fff'}" opacity="${i>=11?.95:.85}"/>`});
   const mxp=pad+(mu+.5)*bw;o+=`<line x1="${mxp.toFixed(1)}" y1="16" x2="${mxp.toFixed(1)}" y2="${h-34}" stroke="#ffd8cf" stroke-dasharray="4 4"/><text x="${(mxp+6).toFixed(1)}" y="28" fill="#ffd8cf" font-size="13" font-family="Inter,sans-serif">average</text>`;
-  o+=`<text x="${(pad+12*bw).toFixed(1)}" y="${h-40-p[12]/mx*(h-70)}" fill="#ff6b4a" font-size="13" font-family="Inter,sans-serif" font-weight="600">playoffs</text>`;
+  o+=`<text x="${(pad+12*bw).toFixed(1)}" y="${h-40-p[12]/mx*(h-70)}" fill="${ACC}" font-size="13" font-family="Inter,sans-serif" font-weight="600">playoffs</text>`;
   o+=`<line x1="${pad}" y1="${h-34}" x2="${w-pad}" y2="${h-34}" stroke="#fff" stroke-opacity=".4"/><text x="${w/2}" y="${h-12}" text-anchor="middle" fill="#d9defa" font-size="13" font-family="Inter,sans-serif">wins in a season</text>`;g2.innerHTML=o}}
  {const w=g3.clientWidth,h=g3.clientHeight;if(w){let o='';const nodes=[];for(let i=0;i<9;i++)nodes.push([r()*w,r()*h,r()*1+.5]);
   const seg=[];nodes.forEach((a,i)=>{const d=nodes.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1]),j]).sort((x,y)=>x[0]-y[0]);seg.push([i,d[1][1]],[i,d[2][1]])});
   seg.forEach(([i,j])=>{const a=nodes[i],b=nodes[j];for(let k=0;k<40;k++){const t=r(),x=a[0]+(b[0]-a[0])*t+(r()-.5)*10,y=a[1]+(b[1]-a[1])*t+(r()-.5)*10;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.1" fill="#9fb0ff" opacity=".7"/>`}});
-  nodes.forEach(([x,y,m])=>{for(let k=0;k<35*m;k++){const a=r()*6.283,d=(r()**2)*18*m;o+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="1.3" fill="#fff" opacity=".8"/>`}o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(5*m).toFixed(1)}" fill="#ff6b4a" opacity=".55"/>`});
+  nodes.forEach(([x,y,m])=>{for(let k=0;k<35*m;k++){const a=r()*6.283,d=(r()**2)*18*m;o+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="1.3" fill="#fff" opacity=".8"/>`}o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(5*m).toFixed(1)}" fill="${ACC}" opacity=".55"/>`});
   for(let k=0;k<90;k++)o+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r=".9" fill="#9fb0ff" opacity=".35"/>`;g3.innerHTML=o}}
 };
-const ro2=new ResizeObserver(sims);ro2.observe(document.getElementById('sim1'));
+const ro2=new ResizeObserver(sims);ro2.observe(document.getElementById('sim2'));
 
 const svg=document.getElementById('hero');
 const draw=()=>{
@@ -331,13 +368,13 @@ const draw=()=>{
  o+=`<ellipse cx="${ox}" cy="${oy}" rx="${w*.13}" ry="${h*.07}" fill="none" stroke="#fff" stroke-opacity=".25"/><ellipse cx="${ox}" cy="${oy}" rx="${w*.07}" ry="${h*.035}" fill="none" stroke="#fff" stroke-opacity=".2"/><circle cx="${ox}" cy="${oy}" r="5" fill="#ffd8cf"/><circle cx="${ox+w*.13}" cy="${oy}" r="3.5" fill="#fff"/><circle cx="${ox-w*.05}" cy="${oy+h*.025}" r="2.5" fill="#fff"/>`;
  const x0=w*.04,x1=w*.8,y0=h*.62,N=70,S=48,ends=[];let paths='',mid='';
  for(let k=0;k<N;k++){let y=y0,d=`M${x0.toFixed(1)} ${y.toFixed(1)}`;for(let i=1;i<=S;i++){y+=g()*h*.016-h*.0012;d+=`L${(x0+(x1-x0)*i/S).toFixed(1)} ${y.toFixed(1)}`}ends.push(y);paths+=`<path d="${d}" fill="none" stroke="url(#fade)" stroke-width="1.2"/>`;if(k===11)mid=d}
- o+=paths+`<path d="${mid}" fill="none" stroke="#ff6b4a" stroke-width="2.6"/>`;
+ o+=paths+`<path d="${mid}" fill="none" stroke="${ACC}" stroke-width="2.6"/>`;
  const B=14,lo=Math.min(...ends),hi=Math.max(...ends),bw=(hi-lo)/B,c=Array(B).fill(0);
  ends.forEach(e=>c[Math.min(B-1,Math.floor((e-lo)/bw))]++);
  const m=Math.max(...c),hx=x1+w*.02,hw=w*.15;
  c.forEach((n,i)=>o+=`<rect x="${hx}" y="${(lo+i*bw+1).toFixed(1)}" width="${(n/m*hw).toFixed(1)}" height="${Math.max(1,bw-2).toFixed(1)}" rx="2" fill="#fff" opacity=".85"/>`);
- o+=`<circle cx="${x0}" cy="${y0}" r="5" fill="#ff6b4a"/>`;
- o+=`<text x="${x0}" y="${y0+24}">${N} simulated paths</text><text x="${hx}" y="${Math.max(16,lo-10)}">spread of outcomes</text><text x="${ox+w*.06}" y="${oy-h*.08}">n-body orbit</text>`;
+ o+=`<circle cx="${x0}" cy="${y0}" r="5" fill="${ACC}"/>`;
+ o+=`<text x="${x0}" y="${y0+24}">${N} simulated paths</text><text x="${w-6}" text-anchor="end" y="${Math.max(16,lo-10)}">spread of outcomes</text><text x="${ox+w*.06}" y="${oy-h*.08}">n-body orbit</text>`;
  svg.innerHTML=o;
 };
 const ro=new ResizeObserver(draw);ro.observe(svg);
