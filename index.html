@@ -300,7 +300,12 @@ document.getElementById('cards').innerHTML=projects.map(cardHTML).join('');
 
 // Quote of the day: add a line here and it joins the daily rotation.
 const QUOTES=[
- {q:"I have no special talents. I am only passionately curious.",a:"Albert Einstein",src:"letter to Carl Seelig, 1952"}
+ {q:"All agents defect, and all resisters sell out, that's the sad truth, and a writer lives the sad truth just like everyone else, the only difference is he writes a report on it.",a:"Burroughs"},
+ {q:"Can you remember who you were, before the world told you who you should be?",a:"Bukowski"},
+ {q:"I wage war with myself and I will destroy myself, or I will be reborn, that is all.",a:"Camus"},
+ {q:"Nobody ever figures out what life is all about, and it doesn't matter. Explore the world. Nearly everything is really interesting if you go into it deeply enough.",a:"Feynman"},
+ {q:"I have no special talents. I am only passionately curious.",a:"Einstein"},
+ {q:"There is nothing to writing. All you do is sit down at a typewriter and bleed.",a:"Hemingway"}
 ];
 {const q=QUOTES[((window.DAY%QUOTES.length)+QUOTES.length)%QUOTES.length];if(q){document.getElementById('qtext').textContent=`“${q.q}”`;document.getElementById('qwho').textContent=q.src?`${q.a}, ${q.src}`:q.a;document.getElementById('qotd').hidden=false}}
 
