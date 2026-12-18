@@ -95,6 +95,13 @@ ol.papers i{color:var(--soft);font-style:normal}
 .book i{font:500 12px Inter,sans-serif;font-style:normal;opacity:.85}
 .book.fav{box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 0 -14px 0 #ff6b4a,inset 0 -18px 0 rgba(0,0,0,.25)}
 .plank{height:14px;border-radius:3px;background:light-dark(#8a5a35,#5b3b22);box-shadow:0 6px 0 light-dark(#6d4527,#3d2716)}
+.simband{background:#0d1650;color:#fff;padding-block:clamp(24px,3vw,44px)}
+.sims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sims figure{margin:0;background:#101c5e;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+.sims svg{display:block;width:100%;height:220px}
+.sims figcaption{padding:12px 16px 16px;font-size:15px;color:#d9defa}
+.sims figcaption b{color:#fff}
+.simband .note{margin:14px 0 0;font-size:13px;color:#aab3e6}
 footer{background:var(--field);color:var(--fieldInk)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
@@ -108,7 +115,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Elijah Cavan</b><a href="#projects">Projects</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="#books">Books</a><a href="resume.pdf">Resume</a></div></nav>
+<nav><div class="wrap"><b>Elijah Cavan</b><a href="#projects">Projects</a><a href="#work">Work</a><a href="#papers">Papers</a></div></nav>
 
 <header class="band"><div class="wrap">
  <div>
@@ -124,6 +131,15 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
  </div>
  <svg id="hero" role="img" aria-label="Simulated Monte Carlo paths fanning out over a starfield, with the spread of outcomes drawn as a histogram"></svg>
 </div></header>
+
+<section class="simband band" aria-label="Pictures of the kind of simulations I build"><div class="wrap">
+ <div class="sims">
+  <figure><svg id="sim1" role="img" aria-label="Six bodies on a rotating regular hexagon around a central mass, with their orbit trails"></svg><figcaption><b>Polygon orbits.</b> Bodies on a rotating regular polygon, the n-body solutions my 2018 paper tests for stability.</figcaption></figure>
+  <figure><svg id="sim2" role="img" aria-label="Histogram of win totals across many simulated seasons, with the average marked"></svg><figcaption><b>Simulated seasons.</b> The spread of one team's win total across thousands of Monte Carlo seasons.</figcaption></figure>
+  <figure><svg id="sim3" role="img" aria-label="Particles gathered into filaments and clusters, a cosmic web"></svg><figcaption><b>Cosmic web.</b> Matter collapsing into filaments and clusters, as in a particle-mesh run of cosmology-sims.</figcaption></figure>
+ </div>
+ <p class="note">Drawn for this page to show the kind of output, not results from a specific run.</p>
+</div></section>
 
 <section class="band" id="projects"><div class="wrap">
  <h2>Selected projects</h2>
@@ -218,11 +234,11 @@ const projects=[
  {t:"cosmology-sims",g:"Rust core, Python front end",img:"img/shot-cosmology.jpg",alt:"Density maps of simulated large-scale structure under four gravity models",d:"Cosmology on a laptop: particle-mesh N-body (2LPT, COLA), modified gravity and dark-energy models, and MCMC fits to DESI DR2, Pantheon+, Union3 and DES with model comparison against ΛCDM. Every feature has a known-answer test.",l:[["Code","https://github.com/ecavan/cosmology-sims"],["PyPI","https://pypi.org/project/cosmology-sims/"],["Zenodo DOI","https://doi.org/10.5281/zenodo.24347604"]]},
  {t:"one-loop-reduce",g:"Rust, with the alphaLoop group",svg:"loop",d:"Reduces one-loop Feynman integrals to the master integrals A0 to D0, exact in the dimension. It ships in Symbolica as symbolica.community.hep.oneloop.",l:[["Code","https://github.com/ecavan/one-loop-reduce"],["In Symbolica","https://github.com/symbolica-dev/symbolica-community"]]},
  {t:"FeynmanEngine",g:"Python package, REST API and browser app",img:"img/shot-feynman.jpg",alt:"FeynmanEngine drawing the one-loop self-energy, triangle and box diagrams for Bhabha scattering",d:"One interface over QGRAF, FORM, LoopTools, OpenLoops and LHAPDF for Feynman diagrams, amplitudes and LO/NLO cross sections. It led to the alphaLoop collaboration.",l:[["Code","https://github.com/ecavan/FeynmanAPI"],["PyPI","https://pypi.org/project/feynman-engine/"]]},
+ {t:"Quantum computing, Creative Destruction Lab",g:"CDL bootcamp, 2021 · Julia and Python",svg:"quantum",d:"Weekly team projects on real quantum hardware: 1st place for random numbers on a trapped-ion machine, 2nd for the travelling salesman problem on Rydberg atoms, plus VQE chemistry and quantum NLP.",l:[["Code","https://github.com/ecavan/CDL_Quantum_Computing_Projects"]]},
  {t:"SportSim",g:"Season, playoff and awards futures",img:"img/shot-sportsim.jpg",alt:"SportSim map of every futures market, tiles sized by model odds",d:"Simulates seasons, playoffs and awards for the NHL, NBA, NFL and MLB, and sets the model's odds beside Kalshi and Polymarket futures prices.",l:[["Open the app","https://sport-sim-five.vercel.app"]]},
  {t:"LiveGTO",g:"Poker trainer with a Rust solver",img:"img/shot-livegto.jpg",alt:"LiveGTO table with two bots playing a hand heads-up",d:"Trainer for live no-limit hold'em, calibrated on 8.9 million low-stakes hands: seven rated bots, puzzles graded by EV against each opponent type, and a 415-lesson course.",l:[["Open the app","https://pker-bot.vercel.app"],["Code","https://github.com/ecavan/LiveGTO"]]},
  {t:"ChessBot",g:"Offline chess trainer",img:"img/shot-chessbot.jpg",alt:"ChessBot watch mode with two bots ready to play and a coach panel",d:"Thirteen engines up to Stockfish 17.1 running on device in WebAssembly, five human-like Maia bots, 58,133 rated puzzles and openings built from 2.7 million Lichess games.",l:[["Open the app","https://chess-bot-silk.vercel.app"],["Code","https://github.com/ecavan/ChessBot"]]},
- {t:"NHL aging curves",g:"R, functional data analysis",svg:"aging",d:"Models how NHL players improve and decline with age using functional principal component analysis. My SFU thesis, published in the Journal of Quantitative Analysis in Sports.",l:[["Code","https://github.com/ecavan/FDA-NHL-Aging-Curves"]]},
- {t:"Quantum computing bootcamp",g:"Creative Destruction Lab, Julia and Python",svg:"quantum",d:"Weekly team projects on real quantum hardware: 1st place for random numbers on a trapped-ion machine, 2nd for the travelling salesman problem on Rydberg atoms, plus VQE chemistry and quantum NLP.",l:[["Code","https://github.com/ecavan/CDL_Quantum_Computing_Projects"]]}
+ {t:"NHL aging curves",g:"R, functional data analysis",svg:"aging",d:"Models how NHL players improve and decline with age using functional principal component analysis. My SFU thesis, published in the Journal of Quantitative Analysis in Sports.",l:[["Code","https://github.com/ecavan/FDA-NHL-Aging-Curves"]]}
 ];
 document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card"><div class="media">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">`:art[p.svg]}</div><div class="body"><h3>${esc(p.t)}</h3><div class="tag">${esc(p.g)}</div><p>${esc(p.d)}</p><div class="links">${p.l.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('')}</div></div></article>`).join('');
 
@@ -231,9 +247,12 @@ const jobs=[
  ["img/logo-pinnacle.png","Pinnacle","Data Scientist I, R&D · 2023 – 2024 · Toronto","Built the pre-game NHL shots-on-goal model that went to production and set Pinnacle's lines, and trained as a trader on $5K-limit esports and international basketball markets."],
  ["img/logo-pirates.png","Pittsburgh Pirates","Baseball Operations Intern · 2022","Built machine learning models used in player-acquisition decisions and ran the neural-network bat-path tracking pipeline."],
  ["img/logo-stathletes.png","Stathletes","Data Science Intern, R&D · 2021 – 2022","Built an empirical Bayes NHL playoff simulator that priced series winners, series length, total goals and championship odds after every game."],
- ["","CNG Analytics","Co-founder · 2021 – 2022","Co-founded a sports analytics startup that used quantum and classical optimization for daily fantasy sports lineups."]
+ ["","CNG Analytics","Co-founder · 2021 – 2022","Co-founded a sports analytics startup that used quantum and classical optimization for daily fantasy sports lineups."],
+ ["","Backr","Data Scientist · 2020 – 2021","Built a Keras churn model and a streaming algorithm that replaced most of the batch processing."],
+ ["","Loblaw Companies","Data Analyst, Data Integrity · 2020 – 2021","Automated reporting pipelines in Python and SQL for a data operations team."],
+ ["","Teaching","The Princeton Review and Blyth Academy · 2019 – 2021","Taught high school math, chemistry and science, and physics test prep. Earlier, a graduate teaching assistant in math at Wilfrid Laurier."]
 ];
-document.getElementById('jobs').innerHTML=jobs.map(([l,a,b,c])=>`<div class="job">${l?`<img src="${esc(l)}" alt="${esc(a)} logo">`:`<div class="mono" aria-hidden="true">CNG</div>`}<div><h3>${esc(a)}</h3><div class="when">${esc(b)}</div></div><p>${esc(c)}</p></div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(([l,a,b,c])=>`<div class="job">${l?`<img src="${esc(l)}" alt="${esc(a)} logo">`:`<div class="mono" aria-hidden="true">${esc(({"CNG Analytics":"CNG","Backr":"B","Loblaw Companies":"L","Teaching":"T"})[a]||a[0])}</div>`}<div><h3>${esc(a)}</h3><div class="when">${esc(b)}</div></div><p>${esc(c)}</p></div>`).join('');
 
 const papers=[
  ["2026","Would DESI's evolving dark energy look like a running vacuum?","Submitted to Nuclear Physics B"],
@@ -252,9 +271,10 @@ const edu=[
  ["img/logo-sfu.png","M.Sc. Statistics, Simon Fraser University","2021 – 2022 · thesis on NHL aging curves with functional PCA"],
  ["img/logo-laurier.png","M.Sc. Mathematics, Wilfrid Laurier University","2018 – 2019 · thesis on n-body stability with a log potential"],
  ["img/logo-waterloo.png","B.Sc. Mathematical Physics, University of Waterloo","2013 – 2017 · astrophysics specialization"],
- ["","Perimeter Institute for Theoretical Physics","Audited about a year of Perimeter Scholars International master's courses"]
+ ["","Perimeter Institute for Theoretical Physics","Audited about a year of Perimeter Scholars International master's courses"],
+ ["","Creative Destruction Lab, Quantum Computing Bootcamp","2021 · 1st and 2nd place on trapped-ion and Rydberg-atom hardware"]
 ];
-document.getElementById('edu').innerHTML=edu.map(([l,a,b])=>`<div class="ed">${l?`<img src="${esc(l)}" alt="">`:`<div class="mono" aria-hidden="true">PI</div>`}<div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
+document.getElementById('edu').innerHTML=edu.map(([l,a,b])=>`<div class="ed">${l?`<img src="${esc(l)}" alt="">`:`<div class="mono" aria-hidden="true">${a.startsWith('Perimeter')?'PI':'CDL'}</div>`}<div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
 
 const books=[
  ["Leaving Las Vegas","John O'Brien","#1d2a44","#f4e2b8",1],
@@ -275,6 +295,30 @@ const books=[
  ["Journey to the End of the Night","Louis-Ferdinand Céline","#38383d","#e9c46a"]
 ];
 document.getElementById('shelf').innerHTML=books.map(([t,a,c,tc,f],i)=>{const w=44+(t.length%4)*6,h=200+((i*37)%5)*14;return `<div class="book${f?' fav':''}" role="listitem" style="--w:${w}px;--h:${h}px;--c:${c};--t:${tc}"><b>${esc(t)}</b><i>${esc(a)}</i></div>`}).join('');
+
+const sims=()=>{
+ const g1=document.getElementById('sim1'),g2=document.getElementById('sim2'),g3=document.getElementById('sim3');
+ let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ {const w=g1.clientWidth,h=g1.clientHeight;if(w){const cx=w/2,cy=h/2,R=Math.min(w,h)*.34;let o='';
+  for(let i=0;i<70;i++)o+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r="${(r()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.4+.1).toFixed(2)}"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-dasharray="3 6"/>`;
+  const n=6;for(let k=0;k<n;k++){const a=k*2*Math.PI/n-0.5;const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+   const a0=a-0.9;o+=`<path d="M${(cx+R*Math.cos(a0)).toFixed(1)} ${(cy+R*Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
+   o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#fff"/>`;
+   const b=(k+1)*2*Math.PI/n-0.5;o+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(cx+R*Math.cos(b)).toFixed(1)}" y2="${(cy+R*Math.sin(b)).toFixed(1)}" stroke="#fff" stroke-opacity=".25"/>`}
+  o+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#ffd8cf"/><circle cx="${cx}" cy="${cy}" r="22" fill="#ffd8cf" opacity=".18"/>`;g1.innerHTML=o}}
+ {const w=g2.clientWidth,h=g2.clientHeight;if(w){const N=17,mu=8.6,sd=2.4,pad=22,bw=(w-2*pad)/N;let o='',mx=0;const p=[];for(let i=0;i<N;i++){const v=Math.exp(-((i-mu)**2)/(2*sd*sd));p.push(v);mx=Math.max(mx,v)}
+  p.forEach((v,i)=>{const bh=v/mx*(h-70);o+=`<rect x="${(pad+i*bw+2).toFixed(1)}" y="${(h-34-bh).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${i>=11?'#ff6b4a':'#fff'}" opacity="${i>=11?.95:.85}"/>`});
+  const mxp=pad+(mu+.5)*bw;o+=`<line x1="${mxp.toFixed(1)}" y1="16" x2="${mxp.toFixed(1)}" y2="${h-34}" stroke="#ffd8cf" stroke-dasharray="4 4"/><text x="${(mxp+6).toFixed(1)}" y="28" fill="#ffd8cf" font-size="13" font-family="Inter,sans-serif">average</text>`;
+  o+=`<text x="${(pad+12*bw).toFixed(1)}" y="${h-40-p[12]/mx*(h-70)}" fill="#ff6b4a" font-size="13" font-family="Inter,sans-serif" font-weight="600">playoffs</text>`;
+  o+=`<line x1="${pad}" y1="${h-34}" x2="${w-pad}" y2="${h-34}" stroke="#fff" stroke-opacity=".4"/><text x="${w/2}" y="${h-12}" text-anchor="middle" fill="#d9defa" font-size="13" font-family="Inter,sans-serif">wins in a season</text>`;g2.innerHTML=o}}
+ {const w=g3.clientWidth,h=g3.clientHeight;if(w){let o='';const nodes=[];for(let i=0;i<9;i++)nodes.push([r()*w,r()*h,r()*1+.5]);
+  const seg=[];nodes.forEach((a,i)=>{const d=nodes.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1]),j]).sort((x,y)=>x[0]-y[0]);seg.push([i,d[1][1]],[i,d[2][1]])});
+  seg.forEach(([i,j])=>{const a=nodes[i],b=nodes[j];for(let k=0;k<40;k++){const t=r(),x=a[0]+(b[0]-a[0])*t+(r()-.5)*10,y=a[1]+(b[1]-a[1])*t+(r()-.5)*10;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.1" fill="#9fb0ff" opacity=".7"/>`}});
+  nodes.forEach(([x,y,m])=>{for(let k=0;k<35*m;k++){const a=r()*6.283,d=(r()**2)*18*m;o+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="1.3" fill="#fff" opacity=".8"/>`}o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(5*m).toFixed(1)}" fill="#ff6b4a" opacity=".55"/>`});
+  for(let k=0;k<90;k++)o+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r=".9" fill="#9fb0ff" opacity=".35"/>`;g3.innerHTML=o}}
+};
+const ro2=new ResizeObserver(sims);ro2.observe(document.getElementById('sim1'));
 
 const svg=document.getElementById('hero');
 const draw=()=>{
