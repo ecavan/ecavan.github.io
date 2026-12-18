@@ -107,6 +107,10 @@ ol.papers i{color:var(--soft);font-style:normal}
 .kit a{color:var(--link)}
 .scroll{overflow-x:auto;scrollbar-width:thin}
 .shelfband{background:light-dark(#f6efe4,#17130f)}
+.qotd{margin:0 0 36px;padding:22px 26px;border-left:5px solid var(--acc);background:light-dark(#fffaf1,#1f1913);border-radius:0 14px 14px 0;max-width:62ch}
+.qotd .k{font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.qotd blockquote{margin:8px 0 10px;font:500 clamp(20px,2.2vw,25px)/1.35 "Space Grotesk",Inter,sans-serif}
+.qotd figcaption{color:var(--soft);font-size:15px}
 .shelf{display:flex;align-items:flex-end;gap:5px;padding:0 4px;min-height:270px}
 .book{flex:none;width:var(--w);height:var(--h);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0 10px;writing-mode:vertical-rl;transform-origin:bottom}
 .book b{font:700 15px/1.1 "Space Grotesk",sans-serif;letter-spacing:.01em;max-height:78%;overflow:hidden}
@@ -226,6 +230,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 </div></section>
 
 <section class="band shelfband" id="books"><div class="wrap">
+ <figure class="qotd" id="qotd" hidden><div class="k">Quote of the day</div><blockquote id="qtext"></blockquote><figcaption id="qwho"></figcaption></figure>
  <h2>On my shelf</h2>
  <p class="lede">Some of the novels I keep coming back to. The two with a colored band at the foot are all-time favorites.</p>
  <div class="shelf scroll" id="shelf" role="list"></div>
@@ -292,6 +297,12 @@ document.getElementById('cards').innerHTML=projects.map(cardHTML).join('');
  btn.onclick=()=>{const open=all.hidden;all.hidden=!open;feat.hidden=open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Show featured only':`See all ${N} projects`};
  let lastK=0;new ResizeObserver(()=>{const n=per();if(n!==lastK){lastK=n;maxH=0;fc.style.minHeight='';render()}}).observe(feat);
  render();start()}
+
+// Quote of the day: add a line here and it joins the daily rotation.
+const QUOTES=[
+ {q:"I have no special talents. I am only passionately curious.",a:"Albert Einstein",src:"letter to Carl Seelig, 1952"}
+];
+{const q=QUOTES[((window.DAY%QUOTES.length)+QUOTES.length)%QUOTES.length];if(q){document.getElementById('qtext').textContent=`“${q.q}”`;document.getElementById('qwho').textContent=q.src?`${q.a}, ${q.src}`:q.a;document.getElementById('qotd').hidden=false}}
 
 const jobs=[
  ["img/logo-swish.png","Swish Analytics","Data Scientist II · 2024 – now · remote","On the automated trading team I built and lead the auto-mover, which reprices simulated markets in real time as information arrives, and I build the bettor-sharpness algorithm and the alerting that flags sharp action to traders. Before that I helped move the NFL Monte Carlo engine from Python to Rust, about 10 times faster."],
