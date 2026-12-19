@@ -40,9 +40,16 @@ header p{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:18px 0 26px;opac
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);text-decoration:none;font-weight:500;font-size:15px}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#1a0d08}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.home{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;opacity:.95}
-.home img{width:40px;height:40px;border-radius:10px;background:#fff}
-#hero{width:100%;height:clamp(260px,34vw,420px);display:block}
+.home{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:28px;font-size:15px}
+.teams{display:inline-flex;align-items:center;gap:16px;background:#fff;padding:9px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(8,14,60,.28);flex:none}
+.teams img{height:30px;width:auto;display:block}
+.teams img.rnd{height:32px}
+.viz{display:grid;gap:14px;min-width:0}
+#hero{width:100%;height:clamp(230px,27vw,330px);display:block}
+.tb{margin:0;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(6,10,60,.28);overflow:hidden}
+#tb{display:block;width:100%;height:clamp(150px,14vw,190px)}
+.tb figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:8px 14px 10px;font-size:13px;opacity:.82;border-top:1px solid rgba(255,255,255,.1)}
+.tb figcaption span{font-variant-numeric:tabular-nums}
 #hero text{font:500 13px Inter,sans-serif;fill:#fff}
 #hero .p{stroke-dasharray:1;stroke-dashoffset:1;animation:hd 1.9s cubic-bezier(.3,.6,.4,1) forwards}
 @keyframes hd{to{stroke-dashoffset:0}}
@@ -157,9 +164,12 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
    <a class="btn" href="https://scholar.google.com/citations?user=8HPdIukAAAAJ">Google Scholar</a>
    <a class="btn" href="https://www.linkedin.com/in/elijah-cavan-14b0bab1">LinkedIn</a>
   </div>
-  <div class="home"><img src="img/logo-canadiens.png" alt="Montréal Canadiens logo"><img src="img/logo-bluejays.png" alt="Toronto Blue Jays logo"><img src="img/logo-raptors.png" alt="Toronto Raptors logo"><span>Based in Montréal. Cheering for the Habs, the Jays and the Raptors.</span></div>
+  <div class="home"><span class="teams"><img src="img/team-canadiens.png" width="44" height="30" alt="Montréal Canadiens"><img src="img/team-bluejays.png" width="38" height="30" alt="Toronto Blue Jays"><img class="rnd" src="img/team-raptors.png" width="32" height="32" alt="Toronto Raptors"></span><span>Based in Montréal. Cheering for the Habs, the Jays and the Raptors.</span></div>
  </div>
- <svg id="hero" role="img" aria-label="Animated drawing: simulated Monte Carlo paths fanning out over a twinkling starfield, the spread of outcomes as a histogram, and a body orbiting a star"></svg>
+ <div class="viz">
+  <svg id="hero" role="img" aria-label="Animated drawing: simulated Monte Carlo paths fanning out over a twinkling starfield, the spread of outcomes as a histogram, and a body orbiting a star"></svg>
+  <figure class="tb"><canvas id="tb" role="img" aria-label="Live simulation: three equal masses chasing each other around a figure-eight orbit"></canvas><figcaption>Three bodies, one figure-eight orbit, integrated live <span id="tbr"></span></figcaption></figure>
+ </div>
 </div></header>
 
 <section class="band" id="projects"><div class="wrap">
@@ -399,6 +409,30 @@ const draw=()=>{
 };
 const ro=new ResizeObserver(draw);ro.observe(svg);
 if(!still){let onScreen=true;new IntersectionObserver(es=>{onScreen=es[0].isIntersecting}).observe(svg);setInterval(()=>{if(onScreen&&!document.hidden){heroSeed=(heroSeed*48271)%2147483647;draw()}},9000)}
+
+/* Three-body figure-eight (Chenciner & Montgomery 2000), G=m=1, leapfrog */
+const cv=document.getElementById('tb'),cx=cv.getContext('2d'),rd=document.getElementById('tbr');
+const X0=[[0.97000436,-0.24308753],[-0.97000436,0.24308753],[0,0]],V3=[-0.93240737,-0.86473146];
+const V0=[[-V3[0]/2,-V3[1]/2],[-V3[0]/2,-V3[1]/2],[V3[0],V3[1]]];
+let X,V,T,tr,guide=[];
+const grav=x=>{const a=[[0,0],[0,0],[0,0]];for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){const dx=x[j][0]-x[i][0],dy=x[j][1]-x[i][1],r2=dx*dx+dy*dy,f=1/(r2*Math.sqrt(r2));a[i][0]+=dx*f;a[i][1]+=dy*f;a[j][0]-=dx*f;a[j][1]-=dy*f}return a};
+const energy=()=>{let e=0;for(let i=0;i<3;i++){e+=.5*(V[i][0]**2+V[i][1]**2);for(let j=i+1;j<3;j++)e-=1/Math.hypot(X[j][0]-X[i][0],X[j][1]-X[i][1])}return e};
+let A,E0;
+const tbReset=()=>{X=X0.map(p=>p.slice());V=V0.map(p=>p.slice());T=0;A=grav(X);E0=energy();tr=[[],[],[]]};
+const tbStep=dt=>{for(let i=0;i<3;i++){V[i][0]+=A[i][0]*dt/2;V[i][1]+=A[i][1]*dt/2;X[i][0]+=V[i][0]*dt;X[i][1]+=V[i][1]*dt}A=grav(X);for(let i=0;i<3;i++){V[i][0]+=A[i][0]*dt/2;V[i][1]+=A[i][1]*dt/2}T+=dt};
+tbReset();for(let k=0;k<6326;k++){tbStep(.001);if(k%20===0)guide.push(X[0].slice())}tbReset();
+const COL=['#ffffff',ACC,'#ffd8cf'],DT=.001,SPEED=.95,TRAIL=180;
+let W=0,H=0,sc=1,ox=0,oy=0;
+const tbSize=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);sc=Math.min((W-28)/2.2,(H-28)/.78);ox=W/2;oy=H/2};
+const PX=p=>[ox+p[0]*sc,oy-p[1]*sc];
+const tbPaint=()=>{if(!W)return;cx.clearRect(0,0,W,H);cx.lineWidth=1;cx.strokeStyle='rgba(255,255,255,.13)';cx.beginPath();guide.forEach((p,i)=>{const[q,r]=PX(p);i?cx.lineTo(q,r):cx.moveTo(q,r)});cx.closePath();cx.stroke();
+ cx.lineCap='round';for(let b=0;b<3;b++){const t=tr[b],n=t.length;for(let i=1;i<n;i++){const[a1,b1]=PX(t[i-1]),[a2,b2]=PX(t[i]);cx.globalAlpha=(i/n)*.85;cx.strokeStyle=COL[b];cx.lineWidth=.6+2.2*i/n;cx.beginPath();cx.moveTo(a1,b1);cx.lineTo(a2,b2);cx.stroke()}}
+ cx.globalAlpha=1;for(let b=0;b<3;b++){const[q,r]=PX(X[b]);cx.fillStyle=COL[b];cx.globalAlpha=.2;cx.beginPath();cx.arc(q,r,10,0,7);cx.fill();cx.globalAlpha=1;cx.beginPath();cx.arc(q,r,4.5,0,7);cx.fill()}
+ rd.textContent=`t = ${T.toFixed(1)} · energy error ${Math.abs((energy()-E0)/E0).toExponential(0)}`};
+new ResizeObserver(()=>{tbSize();tbPaint()}).observe(cv);
+if(still){tbPaint()}else{let vis=true,last=0,acc_=0,ctr=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ const loop=ts=>{requestAnimationFrame(loop);if(!vis||document.hidden){last=0;return}const el=last?Math.min(.05,(ts-last)/1000):0;last=ts;acc_+=el*SPEED;while(acc_>=DT){tbStep(DT);acc_-=DT;if(++ctr%12===0)for(let b=0;b<3;b++){tr[b].push(X[b].slice());if(tr[b].length>TRAIL)tr[b].shift()}}if(T>6.3259*40)tbReset();tbPaint()};
+ requestAnimationFrame(loop)}
 }
 </script>
 </body>
