@@ -34,7 +34,9 @@ nav a{text-decoration:none;opacity:.85;font-size:15px;padding:10px 0}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 header{background:var(--field);color:var(--fieldInk)}
 header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
-header h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+header h1{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1.05}
+.id{display:flex;align-items:center;gap:clamp(16px,2.4vw,26px)}
+.id img{width:clamp(108px,12vw,150px);height:auto;aspect-ratio:1;border-radius:24px;object-fit:cover;border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 28px rgba(6,10,60,.35);flex:none}
 header p{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:18px 0 26px;opacity:.92}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);text-decoration:none;font-weight:500;font-size:15px}
@@ -157,7 +159,7 @@ footer h2{margin:0;font-size:clamp(26px,3vw,34px)}
 
 <header class="band"><div class="wrap">
  <div>
-  <h1>Elijah Cavan</h1>
+  <div class="id"><img src="img/eli.jpg" width="150" height="150" alt="Elijah Cavan with his dog"><h1>Elijah Cavan</h1></div>
   <p>Quantitative data scientist in Montréal. I build pricing models and automated trading systems for sports markets, and I write physics software and papers on the side.</p>
   <div class="btns">
    <a class="btn main" href="resume.pdf">Resume (PDF)</a>
